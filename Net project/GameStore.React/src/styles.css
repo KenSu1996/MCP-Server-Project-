@@ -766,3 +766,14 @@ a {
 
     border-radius: 8px;
 }
+
+.cms-columns {
+    display: grid;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.cms-columns > .cms-block {
+    margin: 0;
+    min-width: 0;
+}

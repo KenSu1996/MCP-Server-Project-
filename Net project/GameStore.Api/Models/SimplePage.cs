@@ -5,7 +5,14 @@ using Piranha.Extend;
 
 namespace GameStore.Api.Models;
 
-[PageType(Title = "Simple Page")]
+[PageType(
+    Title = "Simple Page",
+    UseBlocks = true
+)]
+[ContentTypeRoute(
+    Title = "Default",
+    Route = "/simplepage"
+)]
 public class SimplePage : Page<SimplePage>
 {
     [Region(Title = "Banner", SortOrder = 1)]

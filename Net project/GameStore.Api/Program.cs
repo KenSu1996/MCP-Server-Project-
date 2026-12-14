@@ -9,6 +9,7 @@ using Piranha;
 using Piranha.AspNetCore.Identity.SQLite;
 using Piranha.Data.EF.SQLite;
 using Piranha.AttributeBuilder;
+using Piranha.Extend;
 using Piranha.Extend.Blocks;
 using Piranha.Models;
 
@@ -18,6 +19,10 @@ using Microsoft.Extensions.AI;
 using OllamaSharp;
 using GameStore.Api.Ai;
 
+using OpenAI;
+using OpenAI.Chat;
+using System.ClientModel;
+
 
 
 
@@ -25,7 +30,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 // ========================================
-// GameStore 原来的配置
+// GameStore 
 // ========================================
 
 builder.Services.AddValidation();
@@ -34,7 +39,7 @@ builder.AddGameStoreDb();
 
 
 // ========================================
-// Piranha CMS 配置
+// Piranha CMS Set up 
 // ========================================
 
 builder.AddPiranha(options =>
@@ -75,7 +80,7 @@ builder.AddPiranha(options =>
 });
 
 // ========================================
-// MCP Server 配置
+// MCP Server setup 
 // ========================================
 builder.Services
     .AddMcpServer()
@@ -83,22 +88,46 @@ builder.Services
     .WithTools<PiranhaTools>();
 
 // ========================================
-// Ollama AI 配置
+// Cloud AI setup 
 // ========================================
+
 builder.Services.AddSingleton<IChatClient>(_ =>
 {
-    IChatClient ollamaClient =
-        new OllamaApiClient(
-            new Uri("http://localhost:11434"),
-            "qwen3:4b"
+    var apiKey =
+        // API key from https://openrouter.ai //
+
+    var openAiClient =
+        new OpenAIClient(
+            new ApiKeyCredential(apiKey),
+            new OpenAIClientOptions
+            {
+                Endpoint =
+                    new Uri(
+                        "https://openrouter.ai/api/v1"
+                    )
+            }
         );
 
-    return new ChatClientBuilder(ollamaClient)
-        .UseFunctionInvocation()
-        .Build();
+    IChatClient openRouterClient =
+        openAiClient
+            .GetChatClient(
+                "openrouter/free"
+            )
+            .AsIChatClient();
+
+    return new ChatClientBuilder(
+    openRouterClient
+)
+    .UseFunctionInvocation()
+    .Build();
 });
 
 builder.Services.AddScoped<PiranhaAiAgent>();
+
+// ========================================
+// MVC 配置
+
+builder.Services.AddControllersWithViews();
 
 
 // ========================================
@@ -157,14 +186,20 @@ app.UsePiranha(options =>
     // ==============================
 
     App.Blocks.Register<TextBlock>();
-
     App.Blocks.Register<HtmlBlock>();
+    App.Blocks.Register<QuoteBlock>();
+    App.Blocks.Register<SeparatorBlock>();
 
     App.Blocks.Register<ImageBlock>();
+    App.Blocks.Register<AudioBlock>();
+    App.Blocks.Register<VideoBlock>();
 
-    App.Blocks.Register<QuoteBlock>();
+    App.Blocks.Register<PageBlock>();
+    App.Blocks.Register<PostBlock>();
 
-    App.Blocks.Register<SeparatorBlock>();
+    App.Blocks.Register<ColumnBlock>();
+    App.Blocks.Register<ImageGalleryBlock>();
+    App.Blocks.Register<ButtonBlock>();
 
 
     // Manager
@@ -174,6 +209,11 @@ app.UsePiranha(options =>
     options.UseIdentity();
 });
 
+// ========================================
+// MVC controllers
+// ========================================
+app.MapControllers();
+
 
 // ========================================
 // GameStore 原来的 Minimal API endpoints
@@ -182,102 +222,6 @@ app.UsePiranha(options =>
 app.MapGamesEndpoints();
 
 app.MapGenresEndpoints();
-
-// ========================================
-// Piranha CMS API
-// ========================================
-
-app.MapGet("/cms/pages/{slug}", async (
-    string slug,
-    IApi api) =>
-{
-    var page =
-        await api.Pages.GetBySlugAsync<SimplePage>(slug);
-
-    if (page is null)
-    {
-        return Results.NotFound();
-    }
-
-
-    // 把 Piranha Blocks 转成前端容易理解的 JSON
-    var blocks = page.Blocks
-        .Select((block, index) =>
-        {
-            object? result = block switch
-            {
-                TextBlock text => new
-                {
-                    index,
-                    type = "text",
-                    content = text.Body?.Value
-                },
-
-                QuoteBlock quote => new
-                {
-                    index,
-                    type = "quote",
-                    content = quote.Body?.Value
-                },
-
-                SeparatorBlock => new
-                {
-                    index,
-                    type = "separator"
-                },
-
-                ImageBlock image => new
-                {
-                    index,
-                    type = "image",
-
-                    url = image.Body?
-                        .Media?
-                        .PublicUrl?
-                        .Replace("~/", "/")
-                },
-
-                _ => null
-            };
-
-            return result;
-        })
-        .Where(block => block is not null)
-        .ToList();
-
-
-    return Results.Ok(new
-    {
-        id = page.Id,
-        title = page.Title,
-        slug = page.Slug,
-
-        banner = new
-        {
-            title =
-                page.Banner?.Title?.Value,
-
-            subtitle =
-                page.Banner?.Subtitle?.Value,
-
-            backgroundImage =
-                page.Banner?
-                    .BackgroundImage?
-                    .Media?
-                    .PublicUrl?
-                    .Replace("~/", "/"),
-
-            buttonText =
-                page.Banner?.ButtonText?.Value,
-
-            buttonLink =
-                page.Banner?.ButtonLink?.Value
-        },
-
-        // 新增
-        blocks
-    });
-});
 
 
 // ========================================

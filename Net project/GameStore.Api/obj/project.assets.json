@@ -971,7 +971,7 @@
           }
         }
       },
-      "Microsoft.Extensions.AI.Abstractions/10.9.0": {
+      "Microsoft.Extensions.AI.Abstractions/11.0.0": {
         "type": "package",
         "compile": {
           "lib/net10.0/Microsoft.Extensions.AI.Abstractions.dll": {
@@ -984,11 +984,11 @@
           }
         }
       },
-      "Microsoft.Extensions.AI.OpenAI/10.9.0": {
+      "Microsoft.Extensions.AI.OpenAI/11.0.0": {
         "type": "package",
         "dependencies": {
-          "Microsoft.Extensions.AI.Abstractions": "10.9.0",
-          "OpenAI": "[2.12.0, 2.13.0)"
+          "Microsoft.Extensions.AI.Abstractions": "11.0.0",
+          "OpenAI": "2.14.0"
         },
         "compile": {
           "lib/net10.0/Microsoft.Extensions.AI.OpenAI.dll": {
@@ -1161,10 +1161,10 @@
           }
         }
       },
-      "OpenAI/2.12.0": {
+      "OpenAI/2.15.0": {
         "type": "package",
         "dependencies": {
-          "System.ClientModel": "1.14.0"
+          "System.ClientModel": "1.16.0"
         },
         "compile": {
           "lib/net10.0/OpenAI.dll": {
@@ -1670,10 +1670,10 @@
           "lib/net6.0/SQLitePCLRaw.provider.e_sqlite3.dll": {}
         }
       },
-      "System.ClientModel/1.14.0": {
+      "System.ClientModel/1.16.0": {
         "type": "package",
         "dependencies": {
-          "System.Memory.Data": "10.0.3"
+          "System.Memory.Data": "10.0.10"
         },
         "compile": {
           "lib/net10.0/System.ClientModel.dll": {
@@ -1850,7 +1850,7 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
-      "System.Memory.Data/10.0.3": {
+      "System.Memory.Data/10.0.10": {
         "type": "package",
         "compile": {
           "lib/net10.0/System.Memory.Data.dll": {
@@ -3473,10 +3473,10 @@
         "microsoft.extensions.ai.nuspec"
       ]
     },
-    "Microsoft.Extensions.AI.Abstractions/10.9.0": {
-      "sha512": "//nASHMCJVxnYfE/WSzfaLOao6/q816kPpgB9rxU0gfSmAny1u3rfQT0D4xAmcIo4yQqJs7rAeBB+M/dIMdZYA==",
+    "Microsoft.Extensions.AI.Abstractions/11.0.0": {
+      "sha512": "UYZTudmTrGykWIRzcO/TKauTx/+L/h4MYpUBODCG7aIybRVkv2y6uhVwG6UHRS6uTzRqg0K8IJprC9/QhMZGsw==",
       "type": "package",
-      "path": "microsoft.extensions.ai.abstractions/10.9.0",
+      "path": "microsoft.extensions.ai.abstractions/11.0.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -3484,6 +3484,8 @@
         "README.md",
         "lib/net10.0/Microsoft.Extensions.AI.Abstractions.dll",
         "lib/net10.0/Microsoft.Extensions.AI.Abstractions.xml",
+        "lib/net11.0/Microsoft.Extensions.AI.Abstractions.dll",
+        "lib/net11.0/Microsoft.Extensions.AI.Abstractions.xml",
         "lib/net462/Microsoft.Extensions.AI.Abstractions.dll",
         "lib/net462/Microsoft.Extensions.AI.Abstractions.xml",
         "lib/net8.0/Microsoft.Extensions.AI.Abstractions.dll",
@@ -3492,14 +3494,14 @@
         "lib/net9.0/Microsoft.Extensions.AI.Abstractions.xml",
         "lib/netstandard2.0/Microsoft.Extensions.AI.Abstractions.dll",
         "lib/netstandard2.0/Microsoft.Extensions.AI.Abstractions.xml",
-        "microsoft.extensions.ai.abstractions.10.9.0.nupkg.sha512",
+        "microsoft.extensions.ai.abstractions.11.0.0.nupkg.sha512",
         "microsoft.extensions.ai.abstractions.nuspec"
       ]
     },
-    "Microsoft.Extensions.AI.OpenAI/10.9.0": {
-      "sha512": "1e2eO85ZpSBKarCTwRf1PmZJVGF09UJ23314bTmdxjFvY5LyHgeZNXcDU5S89upwnuGUbJSSnW8DXK3ntqbsMw==",
+    "Microsoft.Extensions.AI.OpenAI/11.0.0": {
+      "sha512": "yZcoQnQOU/tUUy+w5/qBuiuTvUjtirVVhvMq12QP7WKH1XLg+LcUJs6GsLNCwwGk07VWbj7O8ZU/lYsGr7vlUg==",
       "type": "package",
-      "path": "microsoft.extensions.ai.openai/10.9.0",
+      "path": "microsoft.extensions.ai.openai/11.0.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -3507,6 +3509,8 @@
         "README.md",
         "lib/net10.0/Microsoft.Extensions.AI.OpenAI.dll",
         "lib/net10.0/Microsoft.Extensions.AI.OpenAI.xml",
+        "lib/net11.0/Microsoft.Extensions.AI.OpenAI.dll",
+        "lib/net11.0/Microsoft.Extensions.AI.OpenAI.xml",
         "lib/net462/Microsoft.Extensions.AI.OpenAI.dll",
         "lib/net462/Microsoft.Extensions.AI.OpenAI.xml",
         "lib/net8.0/Microsoft.Extensions.AI.OpenAI.dll",
@@ -3515,7 +3519,7 @@
         "lib/net9.0/Microsoft.Extensions.AI.OpenAI.xml",
         "lib/netstandard2.0/Microsoft.Extensions.AI.OpenAI.dll",
         "lib/netstandard2.0/Microsoft.Extensions.AI.OpenAI.xml",
-        "microsoft.extensions.ai.openai.10.9.0.nupkg.sha512",
+        "microsoft.extensions.ai.openai.11.0.0.nupkg.sha512",
         "microsoft.extensions.ai.openai.nuspec"
       ]
     },
@@ -3755,10 +3759,10 @@
         "ollamasharp.nuspec"
       ]
     },
-    "OpenAI/2.12.0": {
-      "sha512": "rKyVV0sJPo7pn0Ya5dgRs5ggGbjvnKcYSvYV2jITKgFIfeo2XHjgyi6UqNT/OnF0YBqjsNpPdgM6QjzYczWplg==",
+    "OpenAI/2.15.0": {
+      "sha512": "04Lvp/guze35OdYsEcQY58SmSCBWCEDCGkiLiTQXDJy5L3d20n7I/zg94ry9hQ5c4dMDF1ASqlxD/IIMy47gFg==",
       "type": "package",
-      "path": "openai/2.12.0",
+      "path": "openai/2.15.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -3773,7 +3777,7 @@
         "lib/net8.0/OpenAI.xml",
         "lib/netstandard2.0/OpenAI.dll",
         "lib/netstandard2.0/OpenAI.xml",
-        "openai.2.12.0.nupkg.sha512",
+        "openai.2.15.0.nupkg.sha512",
         "openai.nuspec"
       ]
     },
@@ -4175,10 +4179,10 @@
         "sqlitepclraw.provider.e_sqlite3.nuspec"
       ]
     },
-    "System.ClientModel/1.14.0": {
-      "sha512": "yhIJHDW3Hh5kcvhHv3ww1T8qvya06Nlwo/SR/rke4/fHXtyKiqQV/9b/VDhnVI7QUcMnpfvh4pIEFhNsTDLeKQ==",
+    "System.ClientModel/1.16.0": {
+      "sha512": "vLljZON+8lXDUtsPP8uwsPvsBSQaUHhh8NvB+D9TQsXu5n622RLtuLyZAcyIFc98b8ixrwD0AhzUQhtg2NwJnQ==",
       "type": "package",
-      "path": "system.clientmodel/1.14.0",
+      "path": "system.clientmodel/1.16.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -4199,7 +4203,7 @@
         "lib/net9.0/System.ClientModel.xml",
         "lib/netstandard2.0/System.ClientModel.dll",
         "lib/netstandard2.0/System.ClientModel.xml",
-        "system.clientmodel.1.14.0.nupkg.sha512",
+        "system.clientmodel.1.16.0.nupkg.sha512",
         "system.clientmodel.nuspec"
       ]
     },
@@ -4450,10 +4454,10 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "System.Memory.Data/10.0.3": {
-      "sha512": "MaGhRfGunmrj/nHjtsi9XkhlYJ/ERGWrbA+BiSKNtGnAjc9XlG5EhAvak6VRcX5LYzPF6pBO8nJ613dTgzabig==",
+    "System.Memory.Data/10.0.10": {
+      "sha512": "roR+5AeOpflUxJQlqSfsZs/Bvi1uw4KBuTkIgF1e8l0RdalG4AUn84+sjJLclEfOV85gAjc8+Pp540qjDE5UIg==",
       "type": "package",
-      "path": "system.memory.data/10.0.3",
+      "path": "system.memory.data/10.0.10",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -4474,7 +4478,7 @@
         "lib/net9.0/System.Memory.Data.xml",
         "lib/netstandard2.0/System.Memory.Data.dll",
         "lib/netstandard2.0/System.Memory.Data.xml",
-        "system.memory.data.10.0.3.nupkg.sha512",
+        "system.memory.data.10.0.10.nupkg.sha512",
         "system.memory.data.nuspec",
         "useSharedDesignerContext.txt"
       ]
@@ -4704,9 +4708,10 @@
       "Microsoft.EntityFrameworkCore.Design >= 10.0.1",
       "Microsoft.EntityFrameworkCore.Sqlite >= 10.0.1",
       "Microsoft.Extensions.AI >= 10.9.0",
-      "Microsoft.Extensions.AI.OpenAI >= 10.9.0",
+      "Microsoft.Extensions.AI.OpenAI >= 11.0.0",
       "ModelContextProtocol.AspNetCore >= 2.2.0",
       "OllamaSharp >= 5.4.30",
+      "OpenAI >= 2.15.0",
       "Piranha >= 12.2.0",
       "Piranha.AspNetCore >= 12.2.0",
       "Piranha.AspNetCore.Identity.SQLite >= 12.2.0",
@@ -4779,7 +4784,7 @@
           },
           "Microsoft.Extensions.AI.OpenAI": {
             "target": "Package",
-            "version": "[10.9.0, )"
+            "version": "[11.0.0, )"
           },
           "ModelContextProtocol.AspNetCore": {
             "target": "Package",
@@ -4788,6 +4793,10 @@
           "OllamaSharp": {
             "target": "Package",
             "version": "[5.4.30, )"
+          },
+          "OpenAI": {
+            "target": "Package",
+            "version": "[2.15.0, )"
           },
           "Piranha": {
             "target": "Package",
@@ -5268,8 +5277,18 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "包 \"AutoMapper\" 12.0.1 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-rvv3-g6hj-g44x",
+      "message": "Package 'AutoMapper' 12.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-rvv3-g6hj-g44x",
       "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'SixLabors.ImageSharp' 2.1.13 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44",
+      "libraryId": "SixLabors.ImageSharp",
       "targetGraphs": [
         "net10.0"
       ]
@@ -5278,8 +5297,68 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "包 \"SQLitePCLRaw.lib.e_sqlite3\" 2.1.11 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-2m69-gcr7-jv3q",
+      "message": "Package 'SixLabors.ImageSharp' 2.1.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4",
+      "libraryId": "SixLabors.ImageSharp",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'SixLabors.ImageSharp' 2.1.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q",
+      "libraryId": "SixLabors.ImageSharp",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'SixLabors.ImageSharp' 2.1.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w",
+      "libraryId": "SixLabors.ImageSharp",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'SixLabors.ImageSharp' 2.1.13 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g",
+      "libraryId": "SixLabors.ImageSharp",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q",
       "libraryId": "SQLitePCLRaw.lib.e_sqlite3",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'System.Security.Cryptography.Pkcs' 9.0.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7",
+      "libraryId": "System.Security.Cryptography.Pkcs",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'System.Security.Cryptography.Pkcs' 9.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx",
+      "libraryId": "System.Security.Cryptography.Pkcs",
       "targetGraphs": [
         "net10.0"
       ]

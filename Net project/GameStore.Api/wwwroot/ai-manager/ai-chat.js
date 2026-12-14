@@ -45,9 +45,7 @@
             id="ai-chat-messages"
             class="ai-chat-messages">
 
-            <div class="ai-message assistant">
-                Tell me what you want to change on this page.
-            </div>
+            <div class="ai-message assistant">Tell me what you want to change on this page.</div>
 
         </div>
 
@@ -56,7 +54,7 @@
 
             <textarea
                 id="ai-chat-input"
-                placeholder="例如：把 Banner 标题改成 Welcome，然后添加一段介绍..."
+                placeholder="例如：把 Banner 标题改成 Welcome,然后添加一段介绍..."
             ></textarea>
 
             <div class="ai-chat-actions">

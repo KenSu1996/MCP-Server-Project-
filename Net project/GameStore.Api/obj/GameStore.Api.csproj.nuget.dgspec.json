@@ -62,7 +62,7 @@
             },
             "Microsoft.Extensions.AI.OpenAI": {
               "target": "Package",
-              "version": "[10.9.0, )"
+              "version": "[11.0.0, )"
             },
             "ModelContextProtocol.AspNetCore": {
               "target": "Package",
@@ -71,6 +71,10 @@
             "OllamaSharp": {
               "target": "Package",
               "version": "[5.4.30, )"
+            },
+            "OpenAI": {
+              "target": "Package",
+              "version": "[2.15.0, )"
             },
             "Piranha": {
               "target": "Package",

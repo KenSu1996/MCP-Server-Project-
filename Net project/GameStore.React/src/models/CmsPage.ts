@@ -7,44 +7,47 @@ export interface CmsBanner {
 }
 
 
-export interface CmsTextBlock {
+export interface CmsBlock {
     index: number;
-    type: 'text';
-    content: string | null;
+
+    // 例如：
+    // 3
+    // 3/0
+    // 3/1
+    path: string;
+
+    type:
+        | 'text'
+        | 'html'
+        | 'quote'
+        | 'separator'
+        | 'image'
+        | 'audio'
+        | 'video'
+        | 'pageReference'
+        | 'postReference'
+        | 'columns'
+        | 'gallery';
+
+    content?: string | null;
+
+    author?: string | null;
+
+    url?: string | null;
+
+    mediaId?: string | null;
+
+    referenceId?: string | null;
+
+    items?: CmsBlock[];
 }
-
-
-export interface CmsQuoteBlock {
-    index: number;
-    type: 'quote';
-    content: string | null;
-}
-
-
-export interface CmsSeparatorBlock {
-    index: number;
-    type: 'separator';
-}
-
-
-export interface CmsImageBlock {
-    index: number;
-    type: 'image';
-    url: string | null;
-}
-
-
-export type CmsBlock =
-    | CmsTextBlock
-    | CmsQuoteBlock
-    | CmsSeparatorBlock
-    | CmsImageBlock;
 
 
 export interface CmsPage {
     id: string;
     title: string;
     slug: string;
+
     banner: CmsBanner;
 
     blocks: CmsBlock[];

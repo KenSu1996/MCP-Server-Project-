@@ -1,0 +1,361 @@
+@model Piranha.Extend.Block
+
+@using Piranha.Extend.Blocks
+@using GameStore.Api.Models
+
+
+@switch (Model)
+{
+
+case ButtonBlock buttonBlock:
+{
+    string? url = null;
+
+    if (buttonBlock.TargetPage?.Page is not null)
+    {
+        url =
+            "/" +
+            buttonBlock.TargetPage.Page.Slug.TrimStart('/');
+    }
+    else if (
+        !string.IsNullOrWhiteSpace(
+            buttonBlock.Url?.Value
+        )
+    )
+    {
+        url = buttonBlock.Url.Value;
+    }
+
+    if (!string.IsNullOrWhiteSpace(url))
+    {
+        <a
+            href="@url"
+            class="cms-button"
+            target="@(buttonBlock.OpenInNewTab?.Value == true
+                ? "_blank"
+                : null)"
+        >
+            @buttonBlock.Text?.Value
+        </a>
+    }
+
+    break;
+}
+    // ========================================
+    // TEXT BLOCK
+    // ========================================
+
+    case TextBlock textBlock:
+    {
+        <div class="cms-block cms-text">
+
+            @textBlock.Body?.Value
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // HTML BLOCK
+    // ========================================
+
+    case HtmlBlock htmlBlock:
+    {
+        <div class="cms-block cms-html">
+
+            @Html.Raw(
+                htmlBlock.Body?.Value
+            )
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // QUOTE BLOCK
+    // ========================================
+
+    case QuoteBlock quoteBlock:
+    {
+        <blockquote class="cms-block cms-quote">
+
+            <div>
+                @quoteBlock.Body?.Value
+            </div>
+
+
+            @if (
+                !string.IsNullOrWhiteSpace(
+                    quoteBlock.Author?.Value
+                )
+            )
+            {
+                <footer>
+                    — @quoteBlock.Author.Value
+                </footer>
+            }
+
+        </blockquote>
+
+        break;
+    }
+
+
+    // ========================================
+    // SEPARATOR BLOCK
+    // ========================================
+
+    case SeparatorBlock:
+    {
+        <hr class="cms-block" />
+
+        break;
+    }
+
+
+    // ========================================
+    // IMAGE BLOCK
+    // ========================================
+
+    case ImageBlock imageBlock:
+    {
+        <div class="cms-block cms-image-block">
+
+            @if (
+                imageBlock.Body?.Media
+                is not null
+            )
+            {
+                <img
+                    class="cms-image"
+                    src="@Url.Content(
+                        imageBlock
+                            .Body
+                            .Media
+                            .PublicUrl
+                    )"
+                    alt="@imageBlock.Body.Media.AltText"
+                />
+            }
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // AUDIO BLOCK
+    // ========================================
+
+    case AudioBlock audioBlock:
+    {
+        <div class="cms-block cms-audio">
+
+            @if (
+                audioBlock.Body?.Media
+                is not null
+            )
+            {
+                <audio controls>
+
+                    <source
+                        src="@Url.Content(
+                            audioBlock
+                                .Body
+                                .Media
+                                .PublicUrl
+                        )"
+                        type="@audioBlock.Body.Media.ContentType"
+                    />
+
+                </audio>
+            }
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // VIDEO BLOCK
+    // ========================================
+
+    case VideoBlock videoBlock:
+    {
+        <div class="cms-block cms-video">
+
+            @if (
+                videoBlock.Body?.Media
+                is not null
+            )
+            {
+                <video
+                    controls
+                    style="max-width: 100%;"
+                >
+
+                    <source
+                        src="@Url.Content(
+                            videoBlock
+                                .Body
+                                .Media
+                                .PublicUrl
+                        )"
+                        type="@videoBlock.Body.Media.ContentType"
+                    />
+
+                </video>
+            }
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // PAGE REFERENCE
+    // ========================================
+
+    case PageBlock pageBlock:
+    {
+        <div class="cms-block cms-page-reference">
+
+            @if (
+                pageBlock.Body?.Id
+                is not null
+            )
+            {
+                <span>
+                    Page reference:
+                    @pageBlock.Body.Id
+                </span>
+            }
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // POST REFERENCE
+    // ========================================
+
+    case PostBlock postBlock:
+    {
+        <div class="cms-block cms-post-reference">
+
+            @if (
+                postBlock.Body?.Id
+                is not null
+            )
+            {
+                <span>
+                    Post reference:
+                    @postBlock.Body.Id
+                </span>
+            }
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // COLUMN BLOCK
+    // ========================================
+
+    case ColumnBlock columnBlock:
+    {
+        var count =
+            columnBlock.Items?.Count ?? 1;
+
+
+        <div
+            class="cms-block cms-columns"
+            style="--column-count: @count;"
+        >
+
+            @if (
+                columnBlock.Items
+                is not null
+            )
+            {
+                foreach (
+                    var child
+                    in columnBlock.Items
+                )
+                {
+                    <div class="cms-column">
+
+                        @await Html.PartialAsync(
+                            "_Block",
+                            child
+                        )
+
+                    </div>
+                }
+            }
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // IMAGE GALLERY BLOCK
+    // ========================================
+
+    case ImageGalleryBlock galleryBlock:
+    {
+        <div class="cms-block cms-gallery">
+
+            @if (
+                galleryBlock.Items
+                is not null
+            )
+            {
+                foreach (
+                    var child
+                    in galleryBlock.Items
+                )
+                {
+                    @await Html.PartialAsync(
+                        "_Block",
+                        child
+                    )
+                }
+            }
+
+        </div>
+
+        break;
+    }
+
+
+    // ========================================
+    // UNKNOWN BLOCK
+    // ========================================
+
+    default:
+    {
+        <div class="cms-block">
+
+            Unknown block:
+
+            @Model.GetType().Name
+
+        </div>
+
+        break;
+    }
+}

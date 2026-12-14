@@ -110,7 +110,9 @@
 
     line-height: 1.45;
 
-    white-space: pre-wrap;
+    white-space: pre-line;
+
+    text-indent: 0 !important;
 }
 
 
@@ -128,6 +130,8 @@
 
     border:
         1px solid #e5e7eb;
+    
+    text-indent: 0 !important;
 }
 
 
